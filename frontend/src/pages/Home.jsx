@@ -38,7 +38,7 @@ function Home() {
       .then((response) => {
         setUsers([...users, ...response.data.data]);
         setCurrentPage(currentPage + 1);
-        setTotalUsers(response.data.infos.total_users);
+        setTotalUsers(response.data.infos.totalUsers);
         setIsLoading(false);
       })
       .catch((error) => {
@@ -56,7 +56,7 @@ function Home() {
   const fixCurrentPage = () => {
     //Arredonda pra cima
     let maxNumPage = Math.ceil(totalUsers / numUsersPerPage);
-    
+
     if (currentPage > maxNumPage) {
       setCurrentPage(currentPage - 1);
     }
